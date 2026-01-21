@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BlindBox Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#FFF1F6;
+  color:#333;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 70px;
+  background:linear-gradient(90deg,#FF7AA2,#FF4F7B);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+nav img{
+  height:42px;
+}
+
+nav a{
+  margin-left:30px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  transition:.3s;
+}
+nav a:hover{
+  opacity:.8;
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#FFE6F0,#FFF);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero h1{
+  font-size:64px;
+  color:#FF4F7B;
+  z-index:2;
+}
+
+.hero p{
+  margin-top:15px;
+  font-size:20px;
+  color:#777;
+  z-index:2;
+}
+
+/* bubble dekor */
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,79,123,.15);
+  animation:float 8s infinite ease-in-out;
+}
+.b1{width:120px;height:120px;top:20%;left:15%;}
+.b2{width:200px;height:200px;top:60%;left:70%;}
+.b3{width:90px;height:90px;top:35%;left:60%;}
+.b4{width:150px;height:150px;top:70%;left:25%;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
+
+/* ================= SECTION ================= */
+section{
+  padding:120px 80px;
+}
+
+h2{
+  font-size:36px;
+  margin-bottom:30px;
+  color:#FF4F7B;
+}
+
+/* ================= CARD ================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:28px;
+  box-shadow:0 15px 35px rgba(255,79,123,.2);
+  transition:.3s;
+  position:relative;
+}
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* ================= PRODUCT ================= */
+.product img{
+  width:100%;
+  border-radius:20px;
+}
+.price{
+  color:#FF4F7B;
+  font-weight:600;
+}
+.product-rating{
+  color:#FFB703;
+  margin:6px 0;
+}
+
+/* ===== BADGE ===== */
+.badge{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:#FF4F7B;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* ===== REVIEW COUNT ===== */
+.review-count{
+  font-size:13px;
+  color:#888;
+}
+
+/* ================= BUTTON ================= */
+button{
+  margin-top:12px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(90deg,#FF7AA2,#FF4F7B);
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  opacity:.85;
+}
+
+/* ================= CONTACT ================= */
+.contact-box p{
+  margin:6px 0;
+}
+
+/* ================= POPUP REVIEW ================= */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.popup-box{
+  background:#fff;
+  width:420px;
+  padding:30px;
+  border-radius:30px;
+}
+
+.popup-box.A{border-top:8px solid #FF7AA2;}
+.popup-box.B{border-top:8px solid #FF4F7B;}
+.popup-box.S{border-top:8px solid #FFB703;}
+
+#reviewList{
+  max-height:260px;
+  overflow-y:auto;
+  margin-top:15px;
+}
+
+.review-stars{
+  color:#FFB703;
+}
+
+/* ===== STAR HOVER ===== */
+.star-hover span{
+  font-size:22px;
+  cursor:pointer;
+  color:#ddd;
+  transition:.2s;
+}
+.star-hover span:hover,
+.star-hover span:hover ~ span{
+  color:#FFB703;
+}
+
+/* ===== POPUP EMOJI ===== */
+.popup-emoji{
+  font-size:38px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.close{
+  text-align:center;
+  margin-top:15px;
+  color:#FF4F7B;
+  cursor:pointer;
+}
+
+/* ================= SCROLL ANIM ================= */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <img src="logo-blind box.png">
+  <div>
+    <a href="#about">About</a>
+    <a href="#visi">Visi & Misi</a>
+    <a href="#product">Produk</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>BlindBox Store</h1>
+    <p>Unbox the Surprise 🎁</p>
+  </div>
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+  <h2>About Us</h2>
+  <div class="card">
+    BlindBox Store adalah toko online yang menghadirkan pengalaman belanja blind box dan art toy dengan 
+    konsep kejutan yang menyenangkan. Setiap kotak yang dibuka bukan hanya berisi produk, 
+    tetapi juga menghadirkan rasa penasaran, kebahagiaan, dan momen seru bagi setiap kolektor maupun pecinta
+    mainan unik. Kami menyediakan berbagai pilihan blind box original dengan kualitas terjamin, mulai dari seri 
+    reguler hingga edisi spesial dan limited. Setiap produk dipilih dengan teliti untuk memastikan detail, 
+    keaslian, serta kepuasan pelanggan tetap menjadi prioritas utama kami. BlindBox Store hadir sebagai tempat 
+    bagi siapa saja yang ingin mengoleksi, atau sekadar menikmati sensasi unboxing yang berbeda
+    dari belanja biasa. Dengan tampilan website yang interaktif dan mudah digunakan, kami juga terus berinovasi dalam 
+    menghadirkan produk terbaru serta pelayanan yang cepat dan responsif, agar setiap pelanggan merasa puas 
+    dan ingin kembali berbelanja. BlindBox Store bukan sekadar toko, tetapi juga ruang bagi para penggemar
+    blind box untuk mengekspresikan kegemaran, berbagi keseruan, dan menikmati setiap kejutan yang ada 
+    di dalam kotak. 🎁✨
+  </div>
+</section>
+
+<!-- VISI MISI -->
+<section id="visi" class="fade">
+  <h2>Visi & Misi</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Visi</h3>
+      <p>Menjadi toko blind box digital yang inovatif dan terpercaya.</p>
+    </div>
+    <div class="card">
+      <h3>Misi</h3>
+      <ul>
+        <li>Menyediakan produk original</li>
+        <li>Pelayanan cepat & aman</li>
+        <li>Pengalaman belanja menyenangkan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product" class="fade">
+  <h2>Produk</h2>
+  <div class="grid">
+
+    <div class="card product">
+      <div class="badge">Best Seller</div>
+      <img src="produk1.jpeg">
+      <h4>Blind Box Series A</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (24 ulasan)</p>
+      <div class="price">Rp200.000</div>
+      <button onclick="openReview('A','Blind Box Series A')">Lihat Review</button>
+    </div>
+
+    <div class="card product">
+      <img src="produk2.jpeg">
+      <h4>Blind Box Series B</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (19 ulasan)</p>
+      <div class="price">Rp180.000</div>
+      <button onclick="openReview('B','Blind Box Series B')">Lihat Review</button>
+    </div>
+
+    <div class="card product">
+      <img src="produk3.jpeg">
+      <h4>Blind Box C</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (12 ulasan)</p>
+      <div class="price">Rp110.000</div>
+      <button onclick="openReview('C','Blind Box Special')">Lihat Review</button>
+    </div>
+
+    <div class="card product">
+      <img src="produk4.jpeg">
+      <h4>Blind Box D</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (19 ulasan)</p>
+      <div class="price">Rp175.000</div>
+      <button onclick="openReview('D','Blind Box Special')">Lihat Review</button>
+    </div>
+
+    <div class="card product">
+      <img src="produk5.jpeg">
+      <h4>Blind Box E</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (18 ulasan)</p>
+      <div class="price">Rp140.000</div>
+      <button onclick="openReview('E','Blind Box Special')">Lihat Review</button>
+    </div>
+
+    <div class="card product">
+      <div class="badge">Best Seller</div>
+      <img src="produk6.jpeg">
+      <h4>Blind Box Special</h4>
+      <div class="product-rating">★★★★★</div>
+      <p class="review-count">★ 5.0 (30 ulasan)</p>
+      <div class="price">Rp220.000</div>
+      <button onclick="openReview('S','Blind Box Special')">Lihat Review</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div class="card contact-box">
+      <p>Email: blindbox@email.com</p>
+      <p>Instagram: @blindboxstore</p>
+      <p>WhatsApp: 0858-7109-0931</p>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP REVIEW -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <div class="popup-emoji">🎁✨😆</div>
+    <div class="star-hover" style="text-align:center">
+      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+    </div>
+    <h3 id="productTitle"></h3>
+    <div id="reviewList"></div>
+    <div class="close" onclick="closeReview()">Tutup</div>
+  </div>
+</div>
+
+<script>
+const reviews={
+ A:[
+  {user:"N*******@gmail.com",text:"Lucu banget dapet rare 😭💖"},
+  {user:"R*******@gmail.com",text:"Packaging rapi dan aman"},
+  {user:"A*******@gmail.com",text:"Deg-degan pas buka"},
+  {user:"D*******@gmail.com",text:"Nagih parah"},
+  {user:"S*******@gmail.com",text:"Gemes maksimal 😆"},
+  {user:"M*******@gmail.com",text:"Dateng cepet banget"},
+  {user:"L*******@gmail.com",text:"Ga nyesel beli"},
+  {user:"K*******@gmail.com",text:"Lucu semua isinya"},
+  {user:"V*******@gmail.com",text:"Dapet wishlist"},
+  {user:"B*******@gmail.com",text:"Pengemasan aman"},
+  {user:"H*******@gmail.com",text:"Bikin ketagihan"},
+  {user:"F*******@gmail.com",text:"Repeat order"},
+  {user:"P*******@gmail.com",text:"Lucu parah"},
+  {user:"T*******@gmail.com",text:"Worth it"},
+  {user:"E*******@gmail.com",text:"Puas banget"},
+  {user:"Y*******@gmail.com",text:"Dateng cepet"},
+  {user:"C*******@gmail.com",text:"Recommended"},
+  {user:"O*******@gmail.com",text:"Koleksi nambah"},
+  {user:"I*******@gmail.com",text:"Packaging cakep"},
+  {user:"W*******@gmail.com",text:"Gemes"},
+  {user:"Z*******@gmail.com",text:"Lucu banget"},
+  {user:"Q*******@gmail.com",text:"Ga kapok beli"},
+  {user:"U*******@gmail.com",text:"Bagus semua"},
+  {user:"X*******@gmail.com",text:"Top markotop"}
+ ],
+
+ B:[
+  {user:"R*******@gmail.com",text:"Bagus banget pliss ✨"},
+  {user:"A*******@gmail.com",text:"Sesuai ekspektasi"},
+  {user:"D*******@gmail.com",text:"Dapet karakter favorit"},
+  {user:"S*******@gmail.com",text:"Temen pada iri 😂"},
+  {user:"M*******@gmail.com",text:"Repeat order sih ini"},
+  {user:"L*******@gmail.com",text:"Lucu parah"},
+  {user:"K*******@gmail.com",text:"Packaging aman"},
+  {user:"V*******@gmail.com",text:"Dateng cepet"},
+  {user:"B*******@gmail.com",text:"Suka banget"},
+  {user:"H*******@gmail.com",text:"Kualitas oke"},
+  {user:"F*******@gmail.com",text:"Rekomendasi"},
+  {user:"P*******@gmail.com",text:"Worth it"},
+  {user:"T*******@gmail.com",text:"Nagih"},
+  {user:"E*******@gmail.com",text:"Lucu semua"},
+  {user:"Y*******@gmail.com",text:"Bikin seneng"},
+  {user:"C*******@gmail.com",text:"Ga nyesel"},
+  {user:"O*******@gmail.com",text:"Dateng rapi"},
+  {user:"I*******@gmail.com",text:"Repeat"},
+  {user:"W*******@gmail.com",text:"Gemes"}
+ ],
+
+ C:[
+  {user:"N*******@gmail.com",text:"GEMESH BANGET GAKWUAT 😭💖"},
+  {user:"R*******@gmail.com",text:"Packaging rapi"},
+  {user:"A*******@gmail.com",text:"Deg-degan pas buka"},
+  {user:"D*******@gmail.com",text:"LUCUUU"},
+  {user:"S*******@gmail.com",text:"Gemes maksimal 😆"},
+  {user:"M*******@gmail.com",text:"Dateng cepet"},
+  {user:"L*******@gmail.com",text:"Ga nyesel beli"},
+  {user:"K*******@gmail.com",text:"Lucu semua"},
+  {user:"V*******@gmail.com",text:"Bikin senyum"},
+  {user:"B*******@gmail.com",text:"Recommended"},
+  {user:"H*******@gmail.com",text:"Pengemasan aman"},
+  {user:"F*******@gmail.com",text:"Nagih"}
+ ],
+
+ D:[
+  {user:"A*******@gmail.com",text:"LUCU BANGET ✨"},
+  {user:"D*******@gmail.com",text:"Sesuai ekspektasi"},
+  {user:"S*******@gmail.com",text:"Dapet yang secret"},
+  {user:"M*******@gmail.com",text:"Couple sama pacar 😂"},
+  {user:"L*******@gmail.com",text:"Repeat order"},
+  {user:"K*******@gmail.com",text:"Gemes"},
+  {user:"V*******@gmail.com",text:"Packaging aman"},
+  {user:"B*******@gmail.com",text:"Dateng cepet"},
+  {user:"H*******@gmail.com",text:"Lucu semua"},
+  {user:"F*******@gmail.com",text:"Worth it"},
+  {user:"P*******@gmail.com",text:"Ga nyesel"},
+  {user:"T*******@gmail.com",text:"Suka banget"},
+  {user:"E*******@gmail.com",text:"Rekomendasi"},
+  {user:"Y*******@gmail.com",text:"Repeat"},
+  {user:"C*******@gmail.com",text:"Beli lagi"},
+  {user:"O*******@gmail.com",text:"Nagih"},
+  {user:"I*******@gmail.com",text:"Lucu"},
+  {user:"W*******@gmail.com",text:"Bagus"},
+  {user:"Z*******@gmail.com",text:"Mantap"}
+ ],
+
+ E:[
+  {user:"N*******@gmail.com",text:"Bagus banget pliss"},
+  {user:"R*******@gmail.com",text:"AKU SAMPE BELI 3"},
+  {user:"A*******@gmail.com",text:"Dapet yang diincar"},
+  {user:"D*******@gmail.com",text:"UCU ANET"},
+  {user:"S*******@gmail.com",text:"Bakal beli lagi"},
+  {user:"M*******@gmail.com",text:"Gemes"},
+  {user:"L*******@gmail.com",text:"Lucu"},
+  {user:"K*******@gmail.com",text:"Recommended"},
+  {user:"V*******@gmail.com",text:"Worth it"},
+  {user:"B*******@gmail.com",text:"Dateng cepet"},
+  {user:"H*******@gmail.com",text:"Packaging oke"},
+  {user:"F*******@gmail.com",text:"Suka"},
+  {user:"P*******@gmail.com",text:"Nagih"},
+  {user:"T*******@gmail.com",text:"Repeat"},
+  {user:"E*******@gmail.com",text:"Ga nyesel"},
+  {user:"Y*******@gmail.com",text:"Lucu"},
+  {user:"C*******@gmail.com",text:"Koleksi"},
+  {user:"O*******@gmail.com",text:"Mantap"}
+ ],
+
+ S:[
+  {user:"N*******@gmail.com",text:"LIMITED 😱"},
+  {user:"R*******@gmail.com",text:"Detailnya premium"},
+  {user:"A*******@gmail.com",text:"Koleksi impian"},
+  {user:"D*******@gmail.com",text:"Worth it parah"},
+  {user:"S*******@gmail.com",text:"Bikin senyum 🥹"},
+  {user:"M*******@gmail.com",text:"Eksklusif"},
+  {user:"L*******@gmail.com",text:"Langka"},
+  {user:"K*******@gmail.com",text:"Kualitas tinggi"},
+  {user:"V*******@gmail.com",text:"Packaging mewah"},
+  {user:"B*******@gmail.com",text:"Recommended"},
+  {user:"H*******@gmail.com",text:"Ga nyesel"},
+  {user:"F*******@gmail.com",text:"Nagih"},
+  {user:"P*******@gmail.com",text:"Keren"},
+  {user:"T*******@gmail.com",text:"Top"},
+  {user:"E*******@gmail.com",text:"Mantap"},
+  {user:"Y*******@gmail.com",text:"Puas"},
+  {user:"C*******@gmail.com",text:"Beli lagi"},
+  {user:"O*******@gmail.com",text:"Repeat"},
+  {user:"I*******@gmail.com",text:"Koleksi"},
+  {user:"W*******@gmail.com",text:"Lucu"},
+  {user:"Z*******@gmail.com",text:"Premium"},
+  {user:"Q*******@gmail.com",text:"Eksklusif"},
+  {user:"U*******@gmail.com",text:"Mewah"},
+  {user:"X*******@gmail.com",text:"Rare"},
+  {user:"J*******@gmail.com",text:"Top banget"},
+  {user:"G*******@gmail.com",text:"Worth"},
+  {user:"S*******@gmail.com",text:"Nagih"},
+  {user:"L*******@gmail.com",text:"Suka"},
+  {user:"D*******@gmail.com",text:"Keren"},
+  {user:"A*******@gmail.com",text:"Perfect"}
+ ]
+};
+
+window.addEventListener('scroll',()=>{
+ document.querySelectorAll('.fade').forEach(el=>{
+  if(el.getBoundingClientRect().top<window.innerHeight-100){
+   el.classList.add('show');
+  }
+ });
+});
+
+const popupBox=document.querySelector('.popup-box');
+
+function openReview(key,title){
+ document.getElementById('popup').style.display='flex';
+ document.getElementById('productTitle').innerText=title;
+ popupBox.className='popup-box '+key;
+
+ const list=document.getElementById('reviewList');
+ list.innerHTML='';
+ reviews[key].forEach(r=>{
+  list.innerHTML+=`
+   <div class="card">
+    <div class="review-stars">★★★★★</div>
+    <p><strong>${r.user}</strong><br>${r.text}</p>
+   </div>`;
+ });
+}
+
+function closeReview(){
+ document.getElementById('popup').style.display='none';
+}
+</script>
+
+</body>
+</html>
